@@ -63,12 +63,19 @@
 
         /* Hero */
         .hero {
-            position: relative; overflow: hidden; padding: 84px 0 110px; text-align: center;
-            background-image:
-                linear-gradient(180deg, rgba(11, 18, 48, .72), rgba(5, 7, 15, .96)),
-                var(--hero-img, linear-gradient(135deg, #13204f, #0b1230));
-            background-size: cover; background-position: center;
-        }
+        position: relative;
+        overflow: hidden;
+        padding: 84px 0 110px;
+        text-align: center;
+
+        background-image:
+            linear-gradient(180deg, rgba(11, 18, 48, .72), rgba(5, 7, 15, .96)),
+            var(--hero-img, linear-gradient(135deg, #13204f, #0b1230));
+
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
         .rings { position: absolute; top: -200px; left: 50%; width: 0; height: 0; pointer-events: none; }
         .rings span { position: absolute; top: 50%; left: 50%; border: 1px solid rgba(255, 255, 255, .06); border-radius: 50%; transform: translate(-50%, -50%); }
         .rings span:nth-child(1) { width: 560px; height: 560px; }
@@ -77,6 +84,47 @@
         .hero .wrap { position: relative; }
         .hero h1 { font-size: clamp(1.9rem, 5vw, 3.1rem); line-height: 1.15; letter-spacing: -0.02em; font-weight: 800; max-width: 720px; margin: 0 auto 14px; }
         .hero p { color: #c3cbe3; max-width: 520px; margin: 0 auto 34px; }
+
+        /* Animasi teks Hero */
+        @keyframes heroFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            opacity: 0;
+            animation: heroFadeUp 1s ease forwards;
+            animation-delay: 0.2s;
+        }
+
+        .hero p {
+            opacity: 0;
+            animation: heroFadeUp 1s ease forwards;
+            animation-delay: 0.5s;
+        }
+
+        .hero .cari {
+            opacity: 0;
+            animation: heroFadeUp 1s ease forwards;
+            animation-delay: 0.8s;
+        }
+
+        /* Menghormati pengaturan pengurangan animasi */
+        @media (prefers-reduced-motion: reduce) {
+            .hero h1,
+            .hero p,
+            .hero .cari {
+                opacity: 1;
+                animation: none;
+                transform: none;
+            }
+        }
 
         /* Kolom cari */
         .cari { max-width: 820px; margin: 0 auto; padding: 10px; display: flex; gap: 10px; align-items: center; background: rgba(15, 20, 38, .92); border: 1px solid var(--field-line); border-radius: 999px; box-shadow: 0 18px 50px rgba(0, 0, 0, .45); position: relative; }
@@ -682,6 +730,43 @@
             color: #94a3b8;
             font-size: 12px;
             margin-top: 4px;
+        }
+
+        /* Parallax Hero - Mobile Fallback */
+        @media (max-width: 760px) {
+            .hero {
+                background-attachment: scroll;
+            }
+        }
+
+        /* Slow Zoom Hero Background */
+        @keyframes heroSlowZoom {
+            from {
+                background-size: 100% 100%;
+            }
+            to {
+                background-size: 115% 115%;
+            }
+        }
+
+        .hero {
+            background-size: 100% 100%;
+            animation: heroSlowZoom 18s ease-in-out infinite alternate;
+        }
+
+        /* Mobile */
+        @media (max-width: 760px) {
+            .hero {
+                animation: heroSlowZoom 18s ease-in-out infinite alternate;
+                background-attachment: scroll;
+            }
+        }
+
+        /* Aksesibilitas */
+        @media (prefers-reduced-motion: reduce) {
+            .hero {
+                animation: none;
+            }
         }
     </style>
 </head>
