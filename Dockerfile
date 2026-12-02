@@ -1,3 +1,4 @@
+
 # Tahap 1: build asset Vite
 FROM node:20 AS assets
 WORKDIR /app
@@ -26,4 +27,5 @@ RUN composer install --no-dev --optimize-autoloader --no-interaction \
     && chown -R www-data:www-data storage bootstrap/cache
 
 RUN chmod +x docker-start.sh
+
 CMD ["./docker-start.sh"]

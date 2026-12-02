@@ -177,6 +177,28 @@
         .welcome-box { padding: 24px 22px; }
         .welcome-box h1 { font-size: 1.45rem; }
         .room-card { padding: 22px; }
+
+        /* Kartu statistik: 2 kotak per baris, lebih ringkas */
+        .dashboard-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        /* Kartu ketiga (ganjil) melebar penuh supaya tidak ada ruang kosong */
+        .dashboard-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+        .stat-card { padding: 14px; }
+        .stat-icon { width: 34px; height: 34px; margin-bottom: 10px; border-radius: 10px; }
+        .stat-icon .pd-icon { width: 18px; height: 18px; }
+        .stat-title { font-size: .78rem; }
+        .stat-value { margin-top: 2px; font-size: 1.1rem; overflow-wrap: anywhere; }
+
+        /* Informasi kamar: kotak kecil ikut 2 per baris */
+        .room-info { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .info-box { padding: 12px 14px; }
+        .info-label { font-size: .76rem; }
+        .info-value { font-size: .92rem; }
     }
 </style>
 

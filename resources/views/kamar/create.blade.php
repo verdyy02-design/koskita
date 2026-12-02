@@ -1,7 +1,5 @@
 @extends('layouts.app')
-
 @section('content')
-
 @include('kamar.form-style')
 
 <div class="kamar-page">
@@ -12,7 +10,9 @@
     </div>
 
     <div class="kamar-card">
-        <form action="{{ route('kamar.store') }}" method="POST">
+        <form action="{{ route('kamar.store') }}"
+            method="POST"
+            enctype="multipart/form-data">
             @csrf
 
             <div class="field @error('nomor_kamar') has-error @enderror">
@@ -37,6 +37,14 @@
                 <textarea id="fasilitas" name="fasilitas">{{ old('fasilitas') }}</textarea>
                 <div class="hint">Contoh: AC, kamar mandi dalam, WiFi.</div>
                 @error('fasilitas') <div class="error">{{ $message }}</div> @enderror
+            </div>
+
+            <div class="field @if($errors->has('foto') || $errors->has('foto.*')) has-error @endif">
+                <label for="foto">Foto kamar</label>
+                <input type="file" id="foto" name="foto[]" accept="image/jpeg,image/png,image/webp" multiple>
+                <div class="hint">Maksimal 8 foto, masing-masing 3 MB (JPG, PNG, WebP). Foto pertama menjadi sampul.</div>
+                @error('foto') <div class="error">{{ $message }}</div> @enderror
+                @if ($errors->has('foto.*')) <div class="error">{{ $errors->first('foto.*') }}</div> @endif
             </div>
 
             <div class="field @error('status') has-error @enderror">

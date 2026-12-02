@@ -193,13 +193,33 @@
     }
 
     @media (max-width: 600px) {
-        .dash-page { padding: 20px 14px 40px; }
-        .dash-head h1 { font-size: 1.6rem; }
-        .stat-grid,
-        .stat-grid.cols-3 { grid-template-columns: 1fr; }
-        .dash-section { padding: 20px; }
-        .table-scroll { margin: 0 -20px -20px; }
+    .dash-page { padding: 20px 14px 40px; }
+    .dash-head h1 { font-size: 1.6rem; }
+    .dash-section { padding: 20px; }
+    .table-scroll { margin: 0 -20px -20px; }
+
+    /* Kartu statistik: 2 kotak per baris, lebih ringkas */
+    .stat-grid,
+    .stat-grid.cols-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
     }
+
+    /* Kalau jumlah kartu ganjil, kartu terakhir melebar penuh */
+    .stat-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+    .stat-card { padding: 14px; }
+    .stat-icon { width: 34px; height: 34px; margin-bottom: 10px; border-radius: 10px; }
+    .stat-icon .dash-icon { width: 18px; height: 18px; }
+    .stat-label { font-size: .78rem; }
+    .stat-value { margin-top: 2px; font-size: 1.45rem; overflow-wrap: anywhere; }
+    .stat-detail { margin-top: 10px; padding-top: 8px; font-size: .74rem; }
+    .stat-row { padding: 1px 0; }
+
+    /* Tile pembayaran ikut diperkecil */
+    .pay-tile { padding: 12px 14px; }
+    .pay-tile .stat-value { font-size: 1.2rem; }
+}
 
 
     /* LAPORAN KEUANGAN */

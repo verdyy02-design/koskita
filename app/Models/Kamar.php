@@ -14,4 +14,11 @@ class Kamar extends Model
         'fasilitas',
         'status',
     ];
+    
+    public function fotos()
+{
+    return $this->hasMany(KamarFoto::class)
+        ->orderByDesc('is_sampul')
+        ->orderBy('id');
+}
 }

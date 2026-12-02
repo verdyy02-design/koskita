@@ -8,6 +8,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use App\Support\ActivityLogger;
+use App\Models\User;
+use Illuminate\Support\Facades\Notification;
+use App\Notifications\PaymentStatusNotification;
+
 
 class PembayaranController extends Controller
 {
@@ -134,6 +138,14 @@ class PembayaranController extends Controller
             'status' => 'menunggu_verifikasi',
         ]);
 
+        // Kirim notifikasi kepada seluruh admin
+        $admins = User::where('role', 'admin')->get();
+
+        Notification::send(
+            $admins,
+            new \App\Notifications\PaymentSubmittedNotification($pembayaran)
+        );
+
         ActivityLogger::log(
             'Mengunggah Bukti Pembayaran',
             'Penghuni mengunggah bukti pembayaran periode ' .
@@ -148,9 +160,10 @@ class PembayaranController extends Controller
     // ==============================
     // ADMIN: TERIMA PEMBAYARAN
     // ==============================
+    
     public function approve($id)
     {
-        $pembayaran = Pembayaran::findOrFail($id);
+        $pembayaran = Pembayaran::with('penghuni.user')->findOrFail($id);
 
         if ($pembayaran->status !== 'menunggu_verifikasi') {
             return back()->with('error', 'Pembayaran ini tidak sedang menunggu verifikasi.');
@@ -161,6 +174,12 @@ class PembayaranController extends Controller
             'tanggal_bayar' => now()->toDateString(),
         ]);
 
+        if ($pembayaran->penghuni && $pembayaran->penghuni->user) {
+            $pembayaran->penghuni->user->notify(
+                new PaymentStatusNotification($pembayaran, 'lunas')
+            );
+        }
+
         ActivityLogger::log(
             'Memverifikasi Pembayaran',
             'Admin menerima pembayaran periode ' .
@@ -170,12 +189,14 @@ class PembayaranController extends Controller
         return back()->with('success', 'Pembayaran berhasil diterima. Tagihan sekarang berstatus lunas.');
     }
 
+
     // ==============================
     // ADMIN: TOLAK PEMBAYARAN
     // ==============================
+    
     public function reject($id)
     {
-        $pembayaran = Pembayaran::findOrFail($id);
+        $pembayaran = Pembayaran::with('penghuni.user')->findOrFail($id);
 
         if ($pembayaran->status !== 'menunggu_verifikasi') {
             return back()->with('error', 'Pembayaran ini tidak sedang menunggu verifikasi.');
@@ -186,6 +207,16 @@ class PembayaranController extends Controller
             'tanggal_bayar' => null,
         ]);
 
+        if ($pembayaran->penghuni && $pembayaran->penghuni->user) {
+            $pembayaran->penghuni->user->notify(
+                new PaymentStatusNotification($pembayaran, 'ditolak')
+            );
+        }
+
+        $pembayaran->penghuni->user->notify(
+            new PaymentStatusNotification($pembayaran, 'lunas')
+        );
+
         ActivityLogger::log(
             'Menolak Bukti Pembayaran',
             'Admin menolak bukti pembayaran periode ' .
@@ -194,6 +225,7 @@ class PembayaranController extends Controller
 
         return back()->with('success', 'Bukti pembayaran ditolak. Penghuni dapat mengunggah ulang bukti pembayaran.');
     }
+
 
     // ==============================
     // ADMIN: LAPORAN KEUANGAN

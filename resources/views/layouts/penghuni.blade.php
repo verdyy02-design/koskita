@@ -372,9 +372,11 @@
     <!-- SIDEBAR -->
     <aside class="sidebar">
 
+        
         <div class="logo">
             <h1>
-                <svg class="sidebar-icon" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+            <a href="{{ route('home') }}">
+                <svg class="sidebar-icon" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></a>
                 <span class="logo-text">Kos<span>Kita</span></span>
             </h1>
             <p>Portal Penghuni</p>
@@ -388,7 +390,7 @@
                 <svg class="sidebar-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
                 Dashboard
             </a>
-
+            
             <a href="{{ route('penghuni.kamar') }}"
                class="{{ request()->routeIs('penghuni.kamar') ? 'active' : '' }}">
                 <svg class="sidebar-icon" viewBox="0 0 24 24"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></svg>

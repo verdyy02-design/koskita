@@ -41,4 +41,18 @@ document.addEventListener('DOMContentLoaded', function () {
     window.addEventListener('resize', function () {
         if (window.innerWidth > 768) closeSidebar();
     });
+
+    (function () {
+        var utama = document.getElementById('fotoUtama');
+        var thumbs = document.querySelectorAll('.thumb[data-foto]');
+        if (!utama || !thumbs.length) return;
+
+        thumbs.forEach(function (t) {
+            t.addEventListener('click', function () {
+                utama.src = t.getAttribute('data-foto');
+                thumbs.forEach(function (x) { x.classList.remove('aktif'); });
+                t.classList.add('aktif');
+            });
+        });
+    })();
 });

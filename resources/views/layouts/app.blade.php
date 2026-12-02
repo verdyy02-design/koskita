@@ -12,6 +12,7 @@
 
     <style>
         /* Ikon sidebar: satu warna, garis tipis, ikut warna teks menu */
+        
         .sidebar-icon {
             width: 20px;
             height: 20px;
@@ -66,6 +67,9 @@
         }
 
         .main > .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
             background:
                 radial-gradient(640px 170px at 50% -70%, rgba(37, 99, 235, .55), transparent 72%),
                 linear-gradient(180deg, #0b1230, #070b1c);
@@ -90,6 +94,86 @@
             background: #2563eb;
             color: #fff;
             box-shadow: 0 0 0 3px rgba(37, 99, 235, .3);
+        }
+
+        * Lonceng notifikasi */
+        .notif-bell {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            margin-right: 15px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .07);
+            border: 1px solid rgba(255, 255, 255, .08);
+            color: #c3cde6;
+            text-decoration: none;
+            transition: background-color .15s, color .15s, border-color .15s;
+        }
+
+        .notif-bell:hover {
+            background: rgba(255, 255, 255, .13);
+            border-color: rgba(143, 176, 255, .45);
+            color: #fff;
+        }
+
+        .notif-bell:focus-visible {
+            outline: 3px solid rgba(143, 176, 255, .6);
+            outline-offset: 2px;
+        }
+
+        .notif-bell svg {
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .notif-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: #ef4444;
+            box-shadow: 0 0 0 2px #0b1230;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .notif-bell {
+            position: relative !important;
+            display: flex;
+            flex-shrink: 0;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+        }
+
+        .notif-bell svg {
+            width: 22px !important;
+            height: 22px !important;
+            flex-shrink: 0;
+        }
+
+        .notif-badge {
+            position: absolute !important;
+            top: -5px !important;
+            right: -5px !important;
+            z-index: 10;
         }
 
         /* =========================================
@@ -197,33 +281,63 @@
             }
         }
 
+        
         @media (max-width: 480px) {
             .main > .topbar {
                 padding: 10px 12px;
-                gap: 9px;
+                gap: 10px;
+                min-height: 64px;
+                box-sizing: border-box;
             }
 
+            /* Judul halaman */
             .main > .topbar h3 {
-                font-size: 16px;
-            }
-
-            .main > .topbar .user-info {
-                margin-left: auto;
+                font-size: 15px;
+                margin: 0;
+                flex: 1;
                 min-width: 0;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
             }
 
-            .main > .topbar .user-info strong {
-                font-size: 12px;
+            /* Area profil */
+            .main > .topbar .user-info {
+                margin-left: 0;
+                flex-shrink: 0;
+                display: flex;
+                align-items: center;
             }
 
-            .main > .topbar .user-info small {
-                font-size: 10px;
-            }
-
+            /* Avatar */
             .main > .topbar .avatar {
+                width: 36px;
+                height: 36px;
+                min-width: 36px;
+                flex-shrink: 0;
+                font-size: 14px;
+            }
+
+            /* Notifikasi */
+            .main > .topbar .notif-bell {
+                width: 36px;
+                height: 36px;
+                margin: 0;
                 flex-shrink: 0;
             }
+
+            .main > .topbar .notif-bell svg {
+                width: 20px;
+                height: 20px;
+            }
+
+            .main > .topbar .notif-badge {
+                min-width: 17px;
+                height: 17px;
+                font-size: 9px;
+            }
         }
+
 
     </style>
 </head>
@@ -237,7 +351,8 @@
         <div class="logo">
 
             <h2>
-                <svg class="sidebar-icon" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+                <a href="{{ route('home') }}">
+                <svg class="sidebar-icon" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></a>
                 <span>Kos<span>Kita</span></span>
             </h2>
 
@@ -261,6 +376,18 @@
                     class="{{ request()->routeIs('kamar.*') ? 'active' : '' }}">
                     <svg class="sidebar-icon" viewBox="0 0 24 24"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></svg>
                     Data Kamar
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ route('admin.galeri.index') }}">
+                    <svg class="sidebar-icon" viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="18" height="18" rx="3"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <path d="M21 15l-5-5L5 21"/>
+                        <path d="M14 21l-3-3"/>
+                    </svg>
+                    Galeri Fasilitas
                 </a>
             </li>
 
@@ -301,6 +428,16 @@
                     class="{{ request()->routeIs('admin.keluhan.*') ? 'active' : '' }}">
                     <svg class="sidebar-icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4"/><path d="M12 14h.01"/></svg>
                     Keluhan
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ route('admin.ulasan.index') }}"
+                    class="{{ request()->routeIs('admin.ulasan.*') ? 'active' : '' }}">
+                    <svg class="sidebar-icon" viewBox="0 0 24 24">
+                        <path d="M12 17.3 18.2 21l-1.6-7.1L22 9.2l-7.2-.6L12 2 9.2 8.6 2 9.2l5.4 4.7L5.8 21z"/>
+                    </svg>
+                    Ulasan
                 </a>
             </li>
 
@@ -360,6 +497,30 @@
 
 
             <div class="user-info">
+
+                {{-- LONCENG NOTIFIKASI --}}
+
+                <a href="{{ route('admin.notifikasi') }}"
+                class="notif-bell"
+                title="Notifikasi"
+                aria-label="Notifikasi">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                        <path d="M10 21h4"/>
+                    </svg>
+
+                    @php
+                        $jumlahNotifikasi = auth()->user()->unreadNotifications()->count();
+                    @endphp
+
+                    @if ($jumlahNotifikasi > 0)
+                        <span class="notif-badge">
+                            {{ $jumlahNotifikasi > 99 ? '99+' : $jumlahNotifikasi }}
+                        </span>
+                    @endif
+
+                </a>
 
                 <div>
 

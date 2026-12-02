@@ -5,6 +5,7 @@ use App\Models\Keluhan;
 use App\Models\User;
 use Illuminate\Http\Request;
 use App\Support\ActivityLogger;
+use App\Notifications\TechnicianAssignedNotification;
 
 class AdminKeluhanController extends Controller
 {
@@ -47,6 +48,11 @@ class AdminKeluhanController extends Controller
             'teknisi_id' => $teknisi->id,
             'status' => 'diproses',
         ]);
+
+        // Kirim notifikasi kepada teknisi yang ditugaskan
+        $teknisi->notify(
+            new TechnicianAssignedNotification($keluhan)
+        );
 
         ActivityLogger::log(
             'Menugaskan Teknisi',

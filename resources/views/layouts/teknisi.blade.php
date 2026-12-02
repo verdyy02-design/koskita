@@ -135,6 +135,9 @@
         }
 
         .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
             background:
                 radial-gradient(640px 170px at 50% -70%, rgba(37, 99, 235, .55), transparent 72%),
                 linear-gradient(180deg, #0b1230, #070b1c);
@@ -273,6 +276,9 @@
             }
 
             .main > .topbar {
+                position: sticky;
+                top: 0;
+                z-index: 1000;
                 padding: 12px 16px;
             }
 
@@ -332,6 +338,67 @@
             color: #a8b3c7;
             font-size: 12px;
         }
+
+
+        .notif-bell {
+            position: relative;
+            display: flex;
+            flex-shrink: 0;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            margin-right: 15px;
+            margin-left: auto;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .07);
+            border: 1px solid rgba(255, 255, 255, .08);
+            color: #c3cde6;
+            text-decoration: none;
+            transition: background-color .15s, color .15s, border-color .15s;
+        }
+
+        .notif-bell:hover {
+            background: rgba(255, 255, 255, .13);
+            border-color: rgba(143, 176, 255, .45);
+            color: #fff;
+        }
+
+        .notif-bell svg {
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .notif-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: #ef4444;
+            box-shadow: 0 0 0 2px #0b1230;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+         .notif-bell:focus-visible {
+            outline: 3px solid rgba(143, 176, 255, .6);
+            outline-offset: 2px;
+        }
+
+
 </style>
 </head>
 
@@ -342,7 +409,8 @@
 
         <div class="logo">
             <h2>
-                <svg class="sidebar-icon" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+                <a href="{{ route('home') }}">
+                <svg class="sidebar-icon" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></a>
                 Kos<span>Kita</span>
             </h2>
             <p>Portal Teknisi</p>
@@ -399,6 +467,28 @@
             </button>
 
             <h3>@yield('title', 'Dashboard')</h3>
+            
+                <a href="{{ route('teknisi.notifikasi') }}"
+                class="notif-bell"
+                title="Notifikasi"
+                aria-label="Notifikasi">
+
+                    <svg viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                        <path d="M10 21h4"/>
+                    </svg>
+
+                    @php
+                        $jumlahNotifikasi = auth()->user()->unreadNotifications()->count();
+                    @endphp
+
+                    @if ($jumlahNotifikasi > 0)
+                        <span class="notif-badge">
+                            {{ $jumlahNotifikasi > 99 ? '99+' : $jumlahNotifikasi }}
+                        </span>
+                    @endif
+                </a>
 
             <div class="user-info">
                 <span class="user-name">

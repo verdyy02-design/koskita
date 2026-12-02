@@ -22,6 +22,19 @@ class TeknisiTugasController extends Controller
         return view('teknisi.tugas.index', compact('keluhans'));
     }
 
+    // Menampilkan detail tugas teknisi
+    public function show($id)
+    {
+        $keluhan = Keluhan::with([
+            'penghuni.user',
+            'kamar'
+        ])
+        ->where('teknisi_id', auth()->id())
+        ->findOrFail($id);
+
+        return view('teknisi.tugas.show', compact('keluhan'));
+    }
+
     // Memperbarui status tugas
     public function updateStatus(Request $request, $id)
     {
