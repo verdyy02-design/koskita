@@ -380,7 +380,8 @@
             </li>
 
             <li>
-                <a href="{{ route('admin.galeri.index') }}">
+                <a href="{{ route('admin.galeri.index') }}"
+                    class="{{ request()->routeIs('admin.galeri.*') ? 'active' : '' }}">
                     <svg class="sidebar-icon" viewBox="0 0 24 24">
                         <rect x="3" y="3" width="18" height="18" rx="3"/>
                         <circle cx="8.5" cy="8.5" r="1.5"/>
