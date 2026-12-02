@@ -98,3 +98,27 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 });
+
+
+document.addEventListener('DOMContentLoaded', function () {
+    const slider = document.querySelector('.galeri-grid');
+
+    if (!slider) return;
+
+    const prev = document.querySelector('.galeri-prev');
+    const next = document.querySelector('.galeri-next');
+
+    prev?.addEventListener('click', function () {
+        slider.scrollBy({
+            left: -slider.clientWidth * 0.8,
+            behavior: 'smooth'
+        });
+    });
+
+    next?.addEventListener('click', function () {
+        slider.scrollBy({
+            left: slider.clientWidth * 0.8,
+            behavior: 'smooth'
+        });
+    });
+});

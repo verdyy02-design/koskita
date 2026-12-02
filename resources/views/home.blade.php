@@ -185,18 +185,133 @@
 
         a:focus-visible, summary:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid rgba(143, 176, 255, .6); outline-offset: 2px; }
 
-        /* Galeri */
-        .galeri-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
-        .galeri-item { position: relative; aspect-ratio: 4 / 3; padding: 0; border: 1px solid var(--field-line); border-radius: 20px; overflow: hidden; background: var(--field); cursor: zoom-in; transition: transform .15s, border-color .15s; }
-        .galeri-item:hover { transform: translateY(-3px); border-color: rgba(37, 99, 235, .6); }
-        .galeri-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .galeri-item span { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 14px 10px; text-align: left; color: #fff; font-size: .85rem; font-weight: 600; background: linear-gradient(180deg, transparent, rgba(5, 7, 15, .85)); }
-        .lightbox { border: 0; background: transparent; color: var(--text); max-width: min(94vw, 980px); max-height: 92vh; margin: auto; overflow: visible; }
-        .lightbox::backdrop { background: rgba(5, 7, 15, .88); }
-        .lightbox img { display: block; max-width: 100%; max-height: 82vh; margin: 0 auto; border-radius: 16px; }
-        .lightbox p { text-align: center; margin-top: 10px; color: #c3cbe3; font-size: .92rem; }
-        .lightbox-tutup { position: absolute; top: -14px; right: -8px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--field-line); background: var(--field); color: var(--text); font-size: 1.5rem; line-height: 1; cursor: pointer; }
-        .lightbox-tutup:hover { border-color: var(--accent); }
+        
+        /* Galeri Slider */
+        .galeri-slider {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .galeri-grid {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            width: 100%;
+            padding: 8px 2px 16px;
+            cursor: grab;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .galeri-grid::-webkit-scrollbar {
+            display: none;
+        }
+
+        .galeri-grid:active {
+            cursor: grabbing;
+        }
+
+        .galeri-item {
+            position: relative;
+            flex: 0 0 calc(33.333% - 11px);
+            aspect-ratio: 4 / 3;
+            padding: 0;
+            border: 1px solid var(--field-line);
+            border-radius: 20px;
+            overflow: hidden;
+            background: var(--field);
+            cursor: zoom-in;
+            scroll-snap-align: start;
+            transition: transform .15s, border-color .15s;
+        }
+
+        .galeri-item:hover {
+            transform: translateY(-3px);
+            border-color: rgba(37, 99, 235, .6);
+        }
+
+        .galeri-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .galeri-item span {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 22px 14px 10px;
+            text-align: left;
+            color: #fff;
+            font-size: .85rem;
+            font-weight: 600;
+            background: linear-gradient(180deg, transparent, rgba(5, 7, 15, .85));
+        }
+
+        /* Tombol Navigasi */
+        .galeri-nav {
+            flex-shrink: 0;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--field-line);
+            background: var(--field);
+            color: var(--text);
+            font-size: 18px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .galeri-nav:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .lightbox {
+            border: 0;
+            background: transparent;
+            color: var(--text);
+            max-width: min(94vw, 980px);
+            max-height: 92vh;
+            margin: auto;
+            overflow: visible;
+        }
+
+        .lightbox img {
+            display: block;
+            max-width: 100%;
+            max-height: 82vh;
+            margin: 0 auto;
+            border-radius: 16px;
+        }
+
+        /* Tampilan Tablet */
+        @media (max-width: 900px) {
+            .galeri-item {
+                flex-basis: calc(50% - 8px);
+            }
+        }
+
+        /* Tampilan HP */
+        @media (max-width: 600px) {
+            .galeri-slider {
+                gap: 6px;
+            }
+
+            .galeri-nav {
+                display: none;
+            }
+
+            .galeri-item {
+                flex-basis: 85%;
+            }
+        }
 
         /* HP */
         @media (max-width: 760px) {
@@ -747,19 +862,37 @@
     </div>
 </section>
 
+
 @if ($galeri->isNotEmpty())
 <section id="galeri">
     <div class="wrap">
         <h2>Galeri Fasilitas</h2>
         <p class="sub">Sekilas suasana dan fasilitas yang bisa kamu nikmati.</p>
-        <div class="galeri-grid">
-            @foreach ($galeri as $g)
-                <button type="button" class="galeri-item" data-foto="{{ $g->url }}" data-judul="{{ $g->judul }}"
+
+        <div class="galeri-slider">
+            <button type="button" class="galeri-nav galeri-prev" aria-label="Foto sebelumnya">
+                &#10094;
+            </button>
+
+            <div class="galeri-grid">
+                @foreach ($galeri as $g)
+                    <button type="button" class="galeri-item"
+                        data-foto="{{ $g->url }}"
+                        data-judul="{{ $g->judul }}"
                         aria-label="Perbesar foto{{ $g->judul ? ': ' . $g->judul : '' }}">
-                    <img src="{{ $g->url }}" alt="{{ $g->judul ?: 'Foto fasilitas' }}" loading="lazy">
-                    @if ($g->judul)<span>{{ $g->judul }}</span>@endif
-                </button>
-            @endforeach
+                        <img src="{{ $g->url }}"
+                            alt="{{ $g->judul ?: 'Foto fasilitas' }}"
+                            loading="lazy">
+                        @if ($g->judul)
+                            <span>{{ $g->judul }}</span>
+                        @endif
+                    </button>
+                @endforeach
+            </div>
+
+            <button type="button" class="galeri-nav galeri-next" aria-label="Foto berikutnya">
+                &#10095;
+            </button>
         </div>
     </div>
 </section>
@@ -770,6 +903,7 @@
     <p id="lightboxJudul"></p>
 </dialog>
 @endif
+
 
 <section id="kenapa">
     <div class="wrap">
