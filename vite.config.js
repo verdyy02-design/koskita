@@ -8,7 +8,7 @@ export default defineConfig({
             input: [
                 'resources/js/app.js',
                 'resources/js/penghuni.js',
-                'resources/js/admin.js',
+                'resources/js/home.js',
             ],
             refresh: true,
         }),
