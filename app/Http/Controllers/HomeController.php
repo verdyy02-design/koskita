@@ -67,8 +67,10 @@ class HomeController extends Controller
         // Kamar yang sedang diperbaiki tidak ditampilkan ke publik
         abort_if($kamar->status === 'perbaikan', 404);
 
+        // Ambil foto kamar
         $kamar->load('fotos');
 
+        // Rekomendasi kamar lainnya
         $lainnya = Kamar::with('fotos')
             ->where('status', 'kosong')
             ->where('id', '!=', $kamar->id)
@@ -76,8 +78,9 @@ class HomeController extends Controller
             ->limit(3)
             ->get();
 
-       return view('home', compact(
-        'kamars', 'q', 'harga', 'status', 'urut',
-        'jumlahKosong', 'hargaTermurah', 'galeri', 'ulasans'));
+        return view('kamar-detail', compact(
+            'kamar',
+            'lainnya'
+        ));
     }
 }
