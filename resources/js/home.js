@@ -122,3 +122,63 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 });
+
+// ========================================
+// HORIZONTAL SLIDER KAMAR & ULASAN
+// ========================================
+
+document.querySelectorAll('.kamar-slider, .ulasan-slider').forEach(slider => {
+    let isDown = false;
+    let startX = 0;
+    let scrollLeft = 0;
+
+    slider.addEventListener('mousedown', (e) => {
+        isDown = true;
+        startX = e.pageX - slider.getBoundingClientRect().left;
+        scrollLeft = slider.scrollLeft;
+    });
+
+    slider.addEventListener('mouseleave', () => {
+        isDown = false;
+    });
+
+    slider.addEventListener('mouseup', () => {
+        isDown = false;
+    });
+
+    slider.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+
+        e.preventDefault();
+
+        const x = e.pageX - slider.getBoundingClientRect().left;
+        const walk = (x - startX) * 1.5;
+
+        slider.scrollLeft = scrollLeft - walk;
+    });
+
+    // ========================================
+    // NAVIGASI PANAH SLIDER
+    // ========================================
+    window.geserSlider = function (className, arah) {
+        const slider = document.querySelector('.' + className);
+
+        if (!slider) {
+            console.error('Slider tidak ditemukan:', className);
+            return;
+        }
+
+        const kartu = slider.querySelector('.kartu, .ulasan-card');
+
+        if (!kartu) return;
+
+        const gap = parseFloat(getComputedStyle(slider).gap) || 20;
+        const jarak = kartu.getBoundingClientRect().width + gap;
+
+        slider.scrollBy({
+            left: jarak * 2 * arah,
+            behavior: 'smooth'
+        });
+    };
+});
+

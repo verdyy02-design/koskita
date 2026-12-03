@@ -159,8 +159,66 @@
         .tab.aktif { color: var(--accent-soft); border-color: var(--accent); }
         .meta { color: var(--muted); font-size: .88rem; margin: 14px 0 20px; }
 
-        /* Kartu kamar */
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 20px; }
+        /* Tombol Navigasi Slider */
+        .slider-controls {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin: 18px 0 12px;
+        }
+
+        .slider-controls button {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--field-line);
+            background: var(--field);
+            color: var(--text);
+            font-size: 17px;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .slider-controls button:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            transform: scale(1.08);
+        }
+
+        @media (max-width: 760px) {
+            .slider-controls {
+                display: none;
+            }
+}
+
+        /* Slider Daftar Kamar */
+        .kamar-slider {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 8px 3px 20px;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            cursor: grab;
+        }
+
+        .kamar-slider::-webkit-scrollbar {
+            display: none;
+        }
+
+        .kamar-slider:active {
+            cursor: grabbing;
+        }
+
+        .kamar-slider .kartu {
+            flex: 0 0 285px;
+            min-width: 0;
+            scroll-snap-align: start;
+        }
         .kartu { background: var(--field); border: 1px solid var(--field-line); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; transition: transform .15s, border-color .15s, box-shadow .15s; }
         .kartu:hover { transform: translateY(-3px); border-color: rgba(37, 99, 235, .6); box-shadow: 0 14px 36px rgba(37, 99, 235, .18); }
        .foto { position: relative; height: 165px; overflow: hidden; background: linear-gradient(135deg, #13204f, #0b1230); display: grid; place-items: center; }
@@ -401,17 +459,28 @@
             ULASAN PENGHUNI & KARYAWAN
             ========================= */
 
-            #ulasan {
-                padding: 80px 0;
-                background: #0b1220;
-            }
+        /* Slider Ulasan */
+        .ulasan-slider {
+            display: flex;
+            gap: 20px;
+            margin-top: 32px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 8px 3px 20px;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            cursor: grab;
+        }
 
-            .ulasan-grid {
-                display: grid;
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 20px;
-                margin-top: 32px;
-            }
+        .ulasan-slider::-webkit-scrollbar {
+            display: none;
+        }
+
+        .ulasan-slider:active {
+            cursor: grabbing;
+        }
 
             .ulasan-card {
                 padding: 24px;
@@ -530,29 +599,27 @@
                 background: #1d4ed8;
             }
 
-            @media (max-width: 900px) {
-                .ulasan-grid {
-                    grid-template-columns: repeat(2, minmax(0, 1fr));
-                }
+         @media (max-width: 900px) {
+            .ulasan-card {
+                flex-basis: 45%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            #ulasan {
+                padding: 55px 0;
             }
 
-            @media (max-width: 600px) {
-                #ulasan {
-                    padding: 55px 0;
-                }
-
-                .ulasan-grid {
-                    grid-template-columns: 1fr;
-                }
-
-                .ulasan-card {
-                    padding: 20px;
-                }
-
-                .ulasan-ajakan {
-                    padding: 24px 18px;
-                }
+            .ulasan-card {
+                flex-basis: 85%;
+                min-width: 0;
+                padding: 20px;
             }
+
+            .ulasan-ajakan {
+                padding: 24px 18px;
+            }
+        }
         
         /* POPUP ULASAN */
         .ulasan-modal {
@@ -901,7 +968,16 @@
                 atau <a href="https://wa.me/{{ config('koskita.wa') }}?text={{ $pesanUmum }}" target="_blank" rel="noopener" style="color:var(--accent-soft);font-weight:600">tanya admin lewat WhatsApp</a>.
             </div>
         @else
-            <div class="grid">
+
+        <div class="slider-controls">
+            <button type="button" onclick="geserSlider('kamar-slider', -1)" aria-label="Kamar sebelumnya">
+                &#10094;
+            </button>
+            <button type="button" onclick="geserSlider('kamar-slider', 1)" aria-label="Kamar berikutnya">
+                &#10095;
+            </button>
+        </div>
+            <div class="kamar-slider">
                 @foreach ($kamars as $k)
                     <article class="kartu">
                         <a class="foto" href="{{ route('kamar.detail', $k) }}" aria-label="Lihat detail kamar {{ $k->nomor_kamar }}">
@@ -1052,8 +1128,16 @@
         </div>
     </div>
 
+        <div class="slider-controls">
+            <button type="button" onclick="geserSlider('ulasan-slider', -1)" aria-label="Ulasan sebelumnya">
+                &#10094;
+            </button>
+            <button type="button" onclick="geserSlider('ulasan-slider', 1)" aria-label="Ulasan berikutnya">
+                &#10095;
+            </button>
+        </div>
             @if($ulasans->isNotEmpty())
-            <div class="ulasan-grid">
+            <div class="ulasan-slider">
                 @foreach($ulasans as $ulasan)
                     <div class="ulasan-card">
                         <div class="ulasan-rating">
