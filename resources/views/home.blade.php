@@ -605,21 +605,28 @@
             }
         }
 
-        @media (max-width: 600px) {
-            #ulasan {
-                padding: 55px 0;
-            }
-
-            .ulasan-card {
-                flex-basis: 85%;
-                min-width: 0;
-                padding: 20px;
-            }
-
-            .ulasan-ajakan {
-                padding: 24px 18px;
-            }
+       @media (max-width: 600px) {
+        #ulasan {
+            padding: 55px 0;
         }
+
+        .ulasan-slider {
+            gap: 16px;
+            padding: 8px 16px 20px;
+        }
+
+        .ulasan-card {
+            flex: 0 0 85%;
+            width: 85%;
+            min-width: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .ulasan-ajakan {
+            padding: 24px 18px;
+        }
+    }
         
         /* POPUP ULASAN */
         .ulasan-modal {
